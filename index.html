@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff3f6">
+<title>FOREVER.exe — Anniversary</title>
+<style>
+:root{
+  --rose:#d96f91;--rose-dark:#b94f75;--ink:#684b59;
+  --paper:#fffafd;--pink:#ffe8ef;--gold:#d5a86c;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:radial-gradient(circle at 15% 15%,#fff 0,transparent 32%),
+    linear-gradient(145deg,#fff7f8,#fbe6ee 55%,#fff8f0);
+  overflow-x:hidden;
+}
+button{font:inherit;cursor:pointer}
+.page{
+  display:none;min-height:100svh;padding:34px 18px 48px;
+  align-items:center;justify-content:center;text-align:center;
+}
+.page.active{display:flex;animation:fade .55s ease both}
+.panel{width:min(100%,560px);margin:auto}
+.eyebrow{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:#b98598}
+h1{font-family:Georgia,serif;font-weight:500;color:var(--rose-dark);
+  font-size:clamp(2.25rem,9vw,4rem);line-height:1.08;margin:12px 0}
+h2{font-family:Georgia,serif;font-weight:500;color:var(--rose-dark);margin:8px 0}
+p{line-height:1.85}
+.muted{color:#a17d8c;font-size:.9rem}
+.heart{font-size:3.4rem;display:inline-block;animation:beat 1.6s ease-in-out infinite}
+.btn{
+  border:0;border-radius:999px;padding:13px 24px;margin:8px 5px;
+  background:var(--rose);color:white;box-shadow:0 8px 22px #d96f9133;
+  transition:transform .2s,background .2s;
+}
+.btn:hover{background:var(--rose-dark);transform:translateY(-2px)}
+.btn.secondary{background:#fff;color:var(--rose-dark);border:1px solid #f0c5d2;box-shadow:none}
+.card{
+  background:#ffffffc9;border:1px solid #f5dce5;border-radius:22px;
+  padding:22px;margin:14px 0;box-shadow:0 12px 35px #9e617414;
+}
+.progress{height:5px;background:#f4dce5;border-radius:99px;overflow:hidden;margin:22px auto;max-width:250px}
+.progress span{display:block;height:100%;width:0;background:var(--rose);transition:width .35s}
+.options{display:grid;gap:10px;margin-top:18px}
+.option{
+  border:1px solid #f0c5d2;background:#fff;border-radius:15px;
+  padding:13px;color:var(--ink);text-align:left;
+}
+.option:hover{border-color:var(--rose);background:#fff5f8}
+.option:disabled{opacity:.65;cursor:default}
+#letterText{display:none;text-align:left;white-space:pre-line}
+.envelope{font-size:4rem;cursor:pointer;transition:transform .25s}
+.envelope:hover{transform:translateY(-5px) rotate(-3deg)}
+.sparkle{position:fixed;pointer-events:none;opacity:.45;z-index:-1}
+.footer{font-size:.76rem;color:#b58b9a;margin-top:28px}
+input{width:min(100%,320px);padding:12px 14px;border:1px solid #edc5d2;border-radius:12px;font:inherit}
+@keyframes beat{50%{transform:scale(1.12)}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 01: Loading screen -->
+<section class="page active" id="loading">
+  <div class="panel">
+    <div class="heart">♡</div>
+    <p class="eyebrow">A little something, made for you</p>
+    <h1>FOREVER.exe</h1>
+    <p>Preparing something special for you...</p>
+    <div class="progress"><span id="loadbar"></span></div>
+    <p class="muted" id="loadstatus">Loading happy thoughts...</p>
+  </div>
+</section>
+
+<!-- 02: Welcome page -->
+<section class="page" id="welcome">
+  <div class="panel">
+    <div class="heart">♥</div>
+    <p class="eyebrow">Anniversary edition · 10 December 2026</p>
+    <h1>For my favorite person</h1>
+    <p>ถึงแม้วันนี้เราจะอยู่ห่างกัน<br>แต่อยากให้เธอรู้ว่าเธอมีความหมายกับเรามากแค่ไหน</p>
+    <div class="card">
+      <p>นี่คือพื้นที่เล็ก ๆ ที่เราตั้งใจทำขึ้นมาเพื่อเธอ</p>
+      <p class="muted">พร้อมจะเปิดอ่านเรื่องราวนี้หรือยัง?</p>
+    </div>
+    <button class="btn" onclick="showPage('quiz')">เริ่มเรื่องราวของเรา →</button>
+    <div class="footer">Made with care, written with code.</div>
+  </div>
+</section>
+
+<!-- 03: Mini Love Quiz -->
+<section class="page" id="quiz">
+  <div class="panel">
+    <p class="eyebrow">A tiny memory check</p>
+    <h1>Mini Love Quiz</h1>
+    <p>คำถามเล็ก ๆ ระหว่างเรา 💗</p>
+    <div class="card">
+      <p id="questionCount" class="muted">Question 1 / 3</p>
+      <h2 id="question">อะไรทำให้วันธรรมดาของเราพิเศษขึ้น?</h2>
+      <div class="options" id="answers"></div>
+      <p id="feedback" aria-live="polite"></p>
+    </div>
+    <button class="btn secondary" onclick="showPage('letter')">ข้ามไปอ่านจดหมาย</button>
+  </div>
+</section>
+
+<!-- 04: Secret Letter -->
+<section class="page" id="letter">
+  <div class="panel">
+    <p class="eyebrow">A message from the heart</p>
+    <h1>Secret Letter</h1>
+    <p>มีข้อความหนึ่งที่เราอยากฝากไว้ให้เธอ</p>
+    <div class="card">
+      <div class="envelope" role="button" tabindex="0" aria-label="เปิดจดหมาย"
+        onclick="openLetter()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLetter()}">💌</div>
+      <p class="muted" id="letterHint">แตะที่ซองจดหมายเพื่อเปิด</p>
+      <div id="letterText">
+        ถึงคนพิเศษของเรา,
+
+        ขอบคุณที่เข้ามาเป็นส่วนหนึ่งในชีวิต
+        ขอบคุณสำหรับทุกข้อความ ทุกเสียงหัวเราะ
+        และทุกครั้งที่เราคอยรับฟังกัน
+
+        ถึงระยะทางจะทำให้เราไม่ได้อยู่ข้างกัน
+        ในทุกช่วงเวลา แต่สิ่งดี ๆ ที่เธอมอบให้
+        ยังคงทำให้วันธรรมดาของเรามีความหมาย
+
+        เราอยากค่อย ๆ สร้างวันดี ๆ
+        และความทรงจำใหม่ ๆ ไปด้วยกัน
+
+        สุขสันต์วันครบรอบนะ ❤️
+        จากคนที่ตั้งใจทำเว็บไซต์นี้ให้เธอ
+      </div>
+    </div>
+    <button class="btn" onclick="showPage('forever')">ไปยังหน้าสุดท้าย →</button>
+  </div>
+</section>
+
+<!-- 05: Forever -->
+<section class="page" id="forever">
+  <div class="panel">
+    <div class="heart">♥</div>
+    <p class="eyebrow">The best part is still ahead</p>
+    <h1>Happy Anniversary</h1>
+    <h2>10 · 12 · 2026</h2>
+    <div class="card">
+      <p>Distance is just a number.<br>What matters is the care we share.</p>
+      <p>ขอบคุณที่ร่วมเดินทางในเรื่องราวนี้ด้วยกัน<br>ขอให้เรามีเรื่องดี ๆ ให้ยิ้มได้อีกมากมาย</p>
+      <hr style="border:0;border-top:1px solid #f1d9e2;margin:20px 0">
+      <p>System status</p>
+      <p>Favorite person: <strong>You</strong></p>
+      <p>Connection: <strong>Still meaningful ♥</strong></p>
+      <p>Next chapter: <strong>To be continued...</strong></p>
+    </div>
+    <p>Made with love, written with code.</p>
+    <button class="btn secondary" onclick="showPage('welcome')">อ่านอีกครั้ง ↻</button>
+  </div>
+</section>
+
+<script>
+// แก้คำถามและตัวเลือกให้ตรงกับเรื่องราวจริงของคุณสองคนได้ที่นี่
+const quizQuestions = [
+  {
+    question: "อะไรทำให้วันธรรมดาของเราพิเศษขึ้น?",
+    answers: ["การได้อ่านข้อความจากเธอ", "การดูหนัง", "การเล่นเกม"],
+    correct: 0,
+    success: "ใช่เลย แค่ได้คุยกับเธอก็ทำให้วันดีขึ้นแล้ว ♥"
+  },
+  {
+    question: "เวลาที่เราอยู่ไกลกัน อะไรช่วยให้รู้สึกใกล้กันขึ้น?",
+    answers: ["การส่งข้อความและโทรหากัน", "การนับดาว", "การฟังเพลงคนเดียว"],
+    correct: 0,
+    success: "ถูกต้อง ระยะทางไกลแค่ไหน เราก็ยังใส่ใจกันได้ 💗"
+  },
+  {
+    question: "สิ่งที่เราอยากทำร่วมกันในอนาคตคืออะไร?",
+    answers: ["สร้างความทรงจำใหม่ ๆ", "แข่งขันตอบคำถาม", "เลือกเพลงคนละเพลง"],
+    correct: 0,
+    success: "คำตอบนี้แหละ สิ่งดี ๆ ยังรอเราอยู่อีกเยอะ ✨"
+  }
+];
+
+let currentQuestion = 0;
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top: 0, behavior: "smooth"});
+  if (id === "quiz") renderQuestion();
+}
+
+function renderQuestion() {
+  const item = quizQuestions[currentQuestion];
+  document.getElementById("questionCount").textContent =
+    `Question ${currentQuestion + 1} / ${quizQuestions.length}`;
+  document.getElementById("question").textContent = item.question;
+  document.getElementById("feedback").textContent = "";
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  item.answers.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.textContent = answer;
+    button.onclick = () => chooseAnswer(index);
+    answers.appendChild(button);
+  });
+}
+
+function chooseAnswer(index) {
+  const item = quizQuestions[currentQuestion];
+  const feedback = document.getElementById("feedback");
+  const buttons = document.querySelectorAll(".option");
+  buttons.forEach(button => button.disabled = true);
+
+  if (index === item.correct) {
+    feedback.textContent = item.success;
+  } else {
+    feedback.textContent = "คำตอบนี้ก็น่ารักนะ ลองเลือกอีกครั้งได้เลย 💕";
+    buttons.forEach(button => button.disabled = false);
+    return;
+  }
+
+  const next = document.createElement("button");
+  next.className = "btn";
+  next.textContent = currentQuestion === quizQuestions.length - 1
+    ? "อ่านจดหมายต่อ →" : "คำถามถัดไป →";
+  next.onclick = () => {
+    currentQuestion++;
+    if (currentQuestion < quizQuestions.length) renderQuestion();
+    else showPage("letter");
+  };
+  feedback.appendChild(document.createElement("br"));
+  feedback.appendChild(next);
+}
+
+function openLetter() {
+  document.getElementById("letterText").style.display = "block";
+  document.getElementById("letterHint").textContent = "จดหมายเปิดแล้ว ♥";
+}
+
+window.addEventListener("load", () => {
+  const bar = document.getElementById("loadbar");
+  const status = document.getElementById("loadstatus");
+  setTimeout(() => { bar.style.width = "55%"; status.textContent = "Collecting little moments..."; }, 350);
+  setTimeout(() => { bar.style.width = "100%"; status.textContent = "Ready for you ♥"; }, 850);
+  setTimeout(() => showPage("welcome"), 1450);
+});
+</script>
+</body>
+</html>
